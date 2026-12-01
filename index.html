@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canram Homes | Custom Residences</title>
+<meta name="description" content="Canram Homes designs and builds custom residences, from permits and framing to the final luxury finishes.">
+<meta property="og:title" content="Canram Homes | Custom Residences">
+<meta property="og:description" content="Custom homes, built from the ground up.">
+<meta property="og:image" content="https://canramhomes.ca/images/k6025.jpg">
+<meta property="og:url" content="https://canramhomes.ca/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231C1C1C'/><text x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23D7C2A8'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design system: "Architectural Minimal" from the supplied template */
+:root {
+  --bone: #F7F5F0;        /* canvas */
+  --ink: #1C1C1C;         /* gallery charcoal */
+  --bronze: #9A7B56;      /* accent */
+  --hairline: #E5E0D8;    /* stone hairline */
+  --alt: #EFECE4;         /* alternate surface */
+  --muted: #5C5954;
+  --placeholder: #8C877E;
+  --sand: #D7C2A8;        /* hero eyebrow */
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--bone); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icon.sm { width: 14px; height: 14px; }
+
+.container { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 640px) { .container { padding-inline: 32px; } }
+.serif { font-family: var(--serif); }
+.section { padding-block: 64px; }
+@media (min-width: 640px) { .section { padding-block: 96px; } }
+.alt { background: var(--alt); border-block: 1px solid var(--hairline); }
+.muted { color: var(--muted); }
+.accent { color: var(--bronze); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+.h2 { font-size: 30px; line-height: 1.15; margin-top: 16px; }
+@media (min-width: 640px) { .h2 { font-size: 48px; } }
+
+.badge { display: inline-block; border: 1px solid rgba(154,123,86,.4); color: var(--bronze); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; padding: 4px 12px; line-height: 1.5; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 500; padding: 14px 28px; border: 1px solid transparent; border-radius: 0; transition: background-color .2s, color .2s, border-color .2s; }
+.btn-primary { background: var(--ink); color: var(--bone); }
+.btn-primary:hover { background: var(--bronze); }
+.btn-secondary { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-secondary:hover { background: var(--ink); color: var(--bone); }
+.btn-light { background: var(--bone); color: var(--ink); }
+.btn-light:hover { background: var(--bronze); color: #fff; }
+.btn-ghost { border-color: rgba(255,255,255,.5); color: #fff; background: transparent; }
+.btn-ghost:hover { background: #fff; color: var(--ink); }
+
+.section-head { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
+@media (min-width: 640px) { .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+.section-head p { margin: 12px 0 0; max-width: 36rem; }
+
+/* Navbar */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(247,245,240,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); padding-block: 16px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: rgba(247,245,240,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav-row { display: flex; align-items: center; justify-content: space-between; }
+.brand { text-decoration: none; }
+.brand-name { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .06em; line-height: 1; }
+.brand-sub { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+@media (min-width: 640px) { .brand-name { font-size: 20px; } }
+.nav-links { display: none; align-items: center; gap: 28px; }
+.nav-links a:not(.btn) { text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: .16em; transition: opacity .2s; }
+.nav-links a:not(.btn):hover { opacity: .7; }
+.nav-links .btn { padding: 10px 20px; }
+.menu-btn { background: none; border: 0; padding: 8px; cursor: pointer; display: inline-flex; }
+.menu-btn .icon { width: 20px; height: 20px; }
+.mobile-menu { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hairline); flex-direction: column; gap: 12px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a:not(.btn) { text-decoration: none; font-size: 14px; font-weight: 500; padding-block: 6px; }
+.mobile-menu .btn { margin-top: 8px; }
+@media (min-width: 768px) { .nav-links { display: flex; } .menu-btn, .mobile-menu, .mobile-menu.open { display: none; } }
+
+/* Hero */
+.hero-media { position: relative; height: 78vh; min-height: 540px; overflow: hidden; background: #18181b; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,28,28,.85), rgba(28,28,28,.3) 50%, transparent); }
+.hero-copy { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 56px; color: var(--bone); }
+@media (min-width: 640px) { .hero-copy { padding-bottom: 80px; } }
+.hero-eyebrow { text-transform: uppercase; letter-spacing: .28em; font-size: 11px; color: var(--sand); margin-bottom: 16px; }
+.hero h1 { font-size: 36px; line-height: 1.06; max-width: 56rem; }
+.hero h1 em { font-style: italic; }
+@media (min-width: 640px) { .hero h1 { font-size: 60px; } }
+@media (min-width: 1024px) { .hero h1 { font-size: 72px; } }
+.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; }
+.spec-strip { border-bottom: 1px solid var(--hairline); background: var(--bone); }
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding-block: 24px; font-size: 12px; text-transform: uppercase; letter-spacing: .15em; }
+@media (min-width: 640px) { .spec-grid { grid-template-columns: repeat(4, 1fr); } }
+.spec-grid b { display: block; color: var(--bronze); font-weight: 600; }
+.spec-grid span { display: block; color: var(--muted); margin-top: 4px; }
+
+/* About */
+.about-grid { display: grid; gap: 40px; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; } }
+.about-grid .lead { font-family: var(--serif); font-size: 22px; line-height: 1.45; margin: 0 0 20px; }
+.about-grid p { max-width: 36rem; }
+.pillars { display: grid; gap: 12px; margin-top: 28px; }
+@media (min-width: 640px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+.pillar { background: #fff; border: 1px solid var(--hairline); padding: 18px; }
+.pillar b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 400; }
+.pillar span { font-size: 13px; color: var(--muted); }
+
+/* Featured project (Kennedy) */
+.feature { display: grid; gap: 32px; background: #fff; border: 1px solid var(--hairline); padding: 20px; margin-bottom: 28px; }
+@media (min-width: 1024px) { .feature { grid-template-columns: 7fr 5fr; padding: 40px; gap: 48px; align-items: center; } }
+.mosaic { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; aspect-ratio: 4 / 3.4; }
+.mosaic button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; background: var(--alt); }
+.mosaic button:first-child { grid-row: span 2; }
+.mosaic button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.mosaic button:hover img { transform: scale(1.04); }
+.mosaic .count { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.65); color: #fff; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; }
+.feature .where { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 16px; }
+.feature h3 { font-size: 30px; line-height: 1.15; margin-top: 6px; }
+@media (min-width: 640px) { .feature h3 { font-size: 40px; } }
+.feature p { margin: 14px 0 0; color: var(--muted); }
+.finishes-label { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.finishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .finishes { grid-template-columns: 1fr 1fr; } }
+.finishes li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; background: var(--alt); padding: 10px 12px; }
+.finishes .icon { color: var(--bronze); margin-top: 2px; }
+.feature .btn { margin-top: 24px; }
+
+/* Project cards */
+.cards { display: grid; gap: 28px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { all: unset; box-sizing: border-box; display: block; cursor: pointer; background: #fff; border: 1px solid var(--hairline); overflow: hidden; transition: transform .3s; }
+.card:hover { transform: translateY(-4px); }
+.card:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+.card-media { position: relative; aspect-ratio: 16 / 11; overflow: hidden; background: #27272a; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.card:hover .card-media img { transform: scale(1.05); }
+.chip { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,.65); backdrop-filter: blur(4px); color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 4px 10px; border-radius: 4px; }
+.go { position: absolute; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--ink); display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+.card:hover .go, .card:focus-visible .go { opacity: 1; }
+.card-body { padding: 20px; }
+.card-body .where { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.card-body h3 { font-size: 22px; margin-top: 6px; }
+@media (min-width: 640px) { .card-body h3 { font-size: 24px; } }
+.card-foot { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+
+/* Ground-up construction section */
+.build-grid { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .build-grid { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; } .video-frame { position: sticky; top: 100px; } .video-frame video { max-height: calc(100vh - 200px); } }
+.video-frame { position: relative; background: #fff; border: 1px solid var(--hairline); padding: 12px; }
+.video-frame video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #27272a; max-height: 78vh; }
+.video-frame figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; font-size: 12px; color: var(--muted); }
+.video-toggle { background: transparent; border: 1px solid var(--hairline); cursor: pointer; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; padding: 6px 10px; }
+.video-toggle:hover { border-color: var(--ink); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 1fr; gap: 16px; padding-block: 24px; border-top: 1px solid var(--hairline); }
+.timeline li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 640px) { .timeline li { grid-template-columns: 200px 1fr; gap: 24px; } }
+.timeline .stage { font-size: 11px; font-weight: 600; color: var(--bronze); letter-spacing: .08em; text-transform: uppercase; }
+.timeline h3 { font-size: 24px; margin-top: 4px; }
+.timeline p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.thumbs.one { grid-template-columns: 1fr 1fr; }
+.thumbs button { all: unset; cursor: zoom-in; display: block; overflow: hidden; background: var(--hairline); }
+.thumbs button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s; }
+.thumbs button:hover img { transform: scale(1.05); }
+
+/* Interiors gallery */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { cursor: pointer; padding: 8px 16px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; background: #fff; border: 1px solid var(--hairline); color: var(--muted); transition: opacity .2s; }
+.filter:hover { opacity: .8; }
+.filter[aria-pressed="true"] { background: var(--bronze); border-color: var(--bronze); color: #fff; }
+.gallery { columns: 3 280px; column-gap: 10px; }
+.gallery button { all: unset; display: block; cursor: zoom-in; margin-bottom: 10px; break-inside: avoid; width: 100%; overflow: hidden; background: var(--hairline); }
+.gallery button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.gallery img { width: 100%; height: auto; transition: transform .5s; }
+.gallery button:hover img { transform: scale(1.03); }
+
+/* Process (interactive stages) */
+.process-grid { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 1024px) { .process-grid { grid-template-columns: 5fr 7fr; } }
+.stages { display: grid; gap: 10px; }
+.stage-btn { cursor: pointer; width: 100%; text-align: left; padding: 16px; display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--hairline); transition: opacity .2s, background-color .2s; }
+.stage-btn:hover { opacity: .85; }
+.stage-btn[aria-selected="true"] { background: var(--bronze); border-color: var(--bronze); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 1; }
+.stage-btn .num { font-size: 12px; font-weight: 700; color: var(--bronze); font-variant-numeric: tabular-nums; }
+.stage-btn[aria-selected="true"] .num { color: #fff; opacity: .9; }
+.stage-btn .t { font-weight: 600; font-size: 14px; }
+.stage-btn .s { font-size: 11px; color: var(--muted); }
+.stage-btn[aria-selected="true"] .s { color: #fff; opacity: .8; }
+.stage-btn .left { display: flex; align-items: center; gap: 14px; }
+.stage-btn .icon { opacity: .4; transition: transform .2s; }
+.stage-btn[aria-selected="true"] .icon { opacity: 1; transform: translateX(4px); }
+.stage-card { background: #fff; border: 1px solid var(--hairline); padding: 24px; }
+@media (min-width: 640px) { .stage-card { padding: 40px; } }
+.stage-card h3 { font-size: 24px; line-height: 1.25; margin-top: 20px; }
+@media (min-width: 640px) { .stage-card h3 { font-size: 30px; } }
+.stage-card > p { margin: 16px 0 0; color: var(--muted); }
+.deliv-label { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.deliv { display: grid; gap: 12px; }
+@media (min-width: 640px) { .deliv { grid-template-columns: repeat(3, 1fr); } }
+.deliv div { background: var(--alt); padding: 12px; display: flex; gap: 8px; align-items: flex-start; font-size: 12px; }
+.deliv .icon { color: var(--bronze); margin-top: 1px; }
+
+/* Inquiry */
+.inquire-wrap { max-width: 896px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 640px) { .inquire-wrap { padding-inline: 32px; } }
+.center { text-align: center; margin-bottom: 40px; }
+.center p { max-width: 36rem; margin: 12px auto 0; }
+.form-card { background: #fff; border: 1px solid var(--hairline); padding: 24px; }
+@media (min-width: 640px) { .form-card { padding: 40px; } }
+.form { display: grid; gap: 24px; }
+.row2 { display: grid; gap: 20px; }
+@media (min-width: 640px) { .row2 { grid-template-columns: 1fr 1fr; } }
+label, .label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.input { width: 100%; font: inherit; font-size: 14px; background: transparent; border: 0; border-bottom: 1px solid rgba(28,28,28,.3); border-radius: 0; padding: 12px 0; color: var(--ink); }
+.input::placeholder { color: var(--placeholder); }
+.input:focus { outline: none; border-bottom-color: var(--bronze); }
+select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C5954' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px center; padding-right: 20px; }
+textarea.input { resize: vertical; }
+.opts { display: grid; gap: 10px; }
+@media (min-width: 640px) { .opts { grid-template-columns: repeat(3, 1fr); } }
+.opt { cursor: pointer; padding: 10px 12px; font-size: 12px; font-weight: 500; border: 1px solid var(--hairline); background: transparent; color: var(--muted); transition: background-color .2s; }
+.opt[aria-pressed="true"] { background: var(--bronze); border-color: transparent; color: #fff; }
+.form .btn { width: 100%; padding-block: 16px; }
+.form-note { font-size: 12px; color: var(--muted); text-align: center; margin: -8px 0 0; }
+.done { text-align: center; padding-block: 40px; }
+.done .tick { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--bronze); color: #fff; }
+.done .tick .icon { width: 28px; height: 28px; }
+.done h3 { font-size: 26px; margin-top: 20px; }
+.done p { max-width: 28rem; margin: 8px auto 0; font-size: 14px; color: var(--muted); }
+.done .btn { margin-top: 24px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--hairline); padding: 56px 0; }
+.foot-grid { display: grid; gap: 40px; }
+@media (min-width: 640px) { .foot-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .foot-grid { grid-template-columns: repeat(4, 1fr); } }
+.foot-grid .serif { font-size: 20px; font-weight: 600; }
+.foot-grid p, .foot-grid li, .foot-grid .c { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.foot-grid h4 { margin: 0 0 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.foot-grid ul a { text-decoration: none; }
+.foot-grid ul a:hover { color: var(--ink); }
+.c { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; text-decoration: none; }
+.foot-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted); }
+
+/* Project modal (template style, with photo carousel) */
+.modal { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; }
+.modal::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(4px); }
+.modal-outer { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.modal-box { width: 100%; max-width: 880px; max-height: 92dvh; overflow-y: auto; background: var(--bone); border: 1px solid var(--hairline); box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+.modal-media { position: relative; height: 56vh; min-height: 280px; background: #18181b; }
+.modal-media img { width: 100%; height: 100%; object-fit: contain; }
+.round { position: absolute; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; }
+.round:hover { background: #000; }
+.round .icon { width: 20px; height: 20px; }
+.m-close { top: 16px; right: 16px; }
+.m-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.m-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.m-count { position: absolute; left: 16px; bottom: 16px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; letter-spacing: .1em; padding: 4px 10px; }
+.m-strip { display: flex; gap: 6px; overflow-x: auto; padding: 8px; background: var(--alt); }
+.m-strip button { all: unset; cursor: pointer; flex: none; width: 64px; height: 64px; opacity: .55; transition: opacity .2s; }
+.m-strip button[aria-current="true"], .m-strip button:hover { opacity: 1; }
+.m-strip button[aria-current="true"] { outline: 2px solid var(--bronze); outline-offset: -2px; }
+.m-strip button:focus-visible { outline: 2px solid var(--bronze); }
+.m-strip img { width: 100%; height: 100%; object-fit: cover; }
+.modal-body { padding: 24px; }
+@media (min-width: 640px) { .modal-body { padding: 32px; } }
+.modal-body h3 { font-size: 30px; margin-top: 12px; }
+.modal-body > p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.mat-label { margin-top: 24px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.mats { display: flex; flex-wrap: wrap; gap: 8px; }
+.mats span { font-size: 12px; padding: 6px 12px; background: var(--alt); }
+.modal-actions { margin-top: 28px; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.modal-actions .btn { padding: 10px 22px; }
+.modal.photo-only .modal-body { display: none; }
+.modal.photo-only .modal-media { height: 74vh; }
+.m-caption { padding: 12px 16px; font-size: 13px; color: var(--muted); background: var(--bone); display: none; }
+.modal.photo-only .m-caption { display: block; }
+.modal.photo-only .m-strip { display: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="container">
+    <div class="nav-row">
+      <a class="brand" href="#top">
+        <div class="brand-name">CANRAM HOMES</div>
+        <div class="brand-sub">Custom Residences</div>
+      </a>
+      <div class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#construction">Construction</a>
+        <a href="#interiors">Interiors</a>
+        <a href="#process">Process</a>
+        <a class="btn btn-primary" href="#inquire">Start Your Build</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#construction">Construction</a>
+      <a href="#interiors">Interiors</a>
+      <a href="#process">Process</a>
+      <a class="btn btn-primary" href="#inquire">Start Your Build</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="images/k6025.jpg" srcset="images/k6025-sm.jpg 900w, images/k6025.jpg 2000w" sizes="100vw" alt="Kitchen in the Kennedy residence with an emerald green island, waterfall quartz and gold pendant lighting" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="container">
+          <div class="hero-eyebrow">Toronto &amp; the GTA • Custom Home Builder</div>
+          <h1>Custom homes, built from <em>the ground up.</em></h1>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#portfolio">Explore Portfolio</a>
+            <a class="btn btn-ghost" href="#inquire">Private Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <div class="container spec-grid">
+        <div><b>5 Years</b><span>Building Custom Homes</span></div>
+        <div><b>100% Custom</b><span>Every Home Built to Order</span></div>
+        <div><b>Full Service</b><span>Design to Handover</span></div>
+        <div><b>Luxury Finishes</b><span>Stone, Millwork &amp; Brass</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="badge">About Canram</span>
+        <h2 class="h2">One builder, start to finish.</h2>
+      </div>
+      <div>
+        <p class="lead">For the past five years, Canram Homes has designed and built custom houses for families who want every detail done right.</p>
+        <p class="muted">We handle the whole job: design, permits, construction and finishes, with one team accountable for all of it. Our homes are known for the details buyers notice first: curved and floating staircases, coffered ceilings, panelled walls, statement stone in every bathroom and kitchens built around a big island. We build each house as if we were moving in.</p>
+        <div class="pillars">
+          <div class="pillar"><b>Design</b><span>Drawings and permits handled for you</span></div>
+          <div class="pillar"><b>Build</b><span>Our own crew, foundation to roof</span></div>
+          <div class="pillar"><b>Finish</b><span>Millwork, tile and fixtures you choose</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section alt" id="portfolio">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="badge">Selected Works</span>
+          <h2 class="h2">Featured Custom Residences</h2>
+        </div>
+        <p class="muted">Our most recent home first, then a few more we’ve completed. You’ll find more of their interiors in the gallery below.</p>
+      </div>
+
+      <article class="feature">
+        <div class="mosaic" id="kennedy-mosaic"></div>
+        <div>
+          <span class="badge">Most Recent • Luxury Finishes</span>
+          <div class="where"><svg class="icon sm"><use href="#i-pin"/></svg>Kennedy</div>
+          <h3>The Kennedy Residence</h3>
+          <p>Our newest home is our most detailed yet. A white stucco exterior with a three-car garage opens to a two-storey foyer, where a curved staircase with black and oak railings climbs past panelled walls and a cascading crystal chandelier.</p>
+          <div class="finishes-label">Luxury finishes</div>
+          <ul class="finishes">
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Curved floating staircase with oak treads</li>
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Crystal chandeliers in a two-storey foyer</li>
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Panelled walls and coffered ceilings with cove lighting</li>
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Emerald kitchen island and hood with gold hardware</li>
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Blue onyx-look shower with brushed-gold fixtures</li>
+            <li><svg class="icon sm"><use href="#i-check"/></svg>Backlit mirrors and marble-look porcelain floors</li>
+          </ul>
+          <button class="btn btn-primary" type="button" data-open-project="kennedy">View All Photos <svg class="icon sm"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </article>
+
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTION / FROM THE GROUND UP -->
+  <section class="section" id="construction">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="badge">Building Process</span>
+          <h2 class="h2">From the Ground Up</h2>
+        </div>
+        <p class="muted">Every Canram home is built by our own team, from the foundation to the final finishes. Here is the Kennedy residence on its way from framing to finished home.</p>
+      </div>
+
+      <div class="build-grid">
+        <figure class="video-frame" style="margin:0">
+          <video id="build-video" src="video/framing.mp4" poster="images/framing-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of the Kennedy residence during framing"></video>
+          <figcaption><span>Kennedy residence, framing stage</span><button class="video-toggle" type="button" id="video-toggle">Pause</button></figcaption>
+        </figure>
+
+        <ol class="timeline">
+          <li>
+            <div><div class="stage">Stage 1</div><h3>Structure &amp; framing</h3></div>
+            <div>
+              <p>Once the foundation is poured, our framers raise the walls, floors and roof. The video shows the Kennedy home at this stage, with the front porch and roofline taking shape.</p>
+            </div>
+          </li>
+          <li>
+            <div><div class="stage">Stage 2</div><h3>Inside the frame</h3></div>
+            <div>
+              <div class="thumbs" id="framing-thumbs"></div>
+              <p>Steel beams carry the open main floor, and the framing for the two-storey foyer and curved staircase goes in before the walls are closed.</p>
+            </div>
+          </li>
+          <li>
+            <div><div class="stage">Stage 3</div><h3>The finished home</h3></div>
+            <div>
+              <div class="thumbs one" id="finished-thumbs"></div>
+              <p>Stucco, stone, millwork and finishes complete the house. The same staircase framed in stage 2 becomes the centrepiece of the foyer.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERIORS -->
+  <section class="section alt" id="interiors">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="badge">Interiors</span>
+          <h2 class="h2">Inside Our Homes</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter photos by room">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="kitchen" aria-pressed="false">Kitchens</button>
+          <button class="filter" type="button" data-filter="bath" aria-pressed="false">Bathrooms</button>
+          <button class="filter" type="button" data-filter="stairs" aria-pressed="false">Staircases</button>
+          <button class="filter" type="button" data-filter="living" aria-pressed="false">Living</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div style="max-width:42rem;margin-bottom:48px">
+        <span class="badge">How We Build</span>
+        <h2 class="h2">Our 4-Stage Custom Build Process</h2>
+        <p class="muted" style="margin-top:12px">Select any stage to see what happens and what you can expect from us.</p>
+      </div>
+      <div class="process-grid">
+        <div class="stages" role="tablist" aria-label="Build stages" id="stages"></div>
+        <div class="stage-card" role="tabpanel" id="stage-panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRE -->
+  <section class="section alt" id="inquire">
+    <div class="inquire-wrap">
+      <div class="center">
+        <span class="badge">Private Consultation</span>
+        <h2 class="h2">Start Your Custom Build</h2>
+        <p class="muted">Tell us about your lot and what you have in mind. We’ll get back to you to set up a consultation.</p>
+      </div>
+      <div class="form-card" id="form-card">
+        <form class="form" id="inquiry">
+          <div class="row2">
+            <div><label for="f-name">Full Name *</label><input class="input" id="f-name" name="name" required placeholder="e.g. Jordan Mercer" autocomplete="name"></div>
+            <div><label for="f-email">Email Address *</label><input class="input" id="f-email" name="email" type="email" required placeholder="jordan@example.com" autocomplete="email"></div>
+          </div>
+          <div class="row2">
+            <div><label for="f-phone">Phone</label><input class="input" id="f-phone" name="phone" type="tel" placeholder="(416) 000-0000" autocomplete="tel"></div>
+            <div><label for="f-lot">Lot Address or Area *</label><input class="input" id="f-lot" name="lot" required placeholder="Street address or neighbourhood"></div>
+          </div>
+          <div>
+            <span class="label" id="land-label">Do you own land yet?</span>
+            <div class="opts" role="group" aria-labelledby="land-label">
+              <button class="opt" type="button" aria-pressed="true">Yes, I own a lot</button>
+              <button class="opt" type="button" aria-pressed="false">Currently looking</button>
+              <button class="opt" type="button" aria-pressed="false">Need help with a lot</button>
+            </div>
+          </div>
+          <div>
+            <label for="f-time">When would you like to start?</label>
+            <select class="input" id="f-time" name="timeline">
+              <option>As soon as possible</option>
+              <option selected>In the next 6–12 months</option>
+              <option>In 12+ months</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-notes">About your project</label>
+            <textarea class="input" id="f-notes" name="notes" rows="3" placeholder="Size of home, style, must-have features…"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send My Inquiry <svg class="icon sm"><use href="#i-arrow-r"/></svg></button>
+          <p class="form-note">This opens your email app with your details filled in, ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="serif">CANRAM HOMES</div>
+        <p style="margin-top:12px">Custom home builders dedicated to careful construction, lasting materials and finishes done right, for five years and counting.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#construction">Construction</a></li>
+          <li><a href="#interiors">Interiors</a></li>
+          <li><a href="#process">Our process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service Area</h4>
+        <ul>
+          <li>Toronto</li>
+          <li>The Greater Toronto Area</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+                <a class="c" href="tel:+16474067345"><svg class="icon sm"><use href="#i-phone"/></svg>+1 (647) 406-7345</a>
+        <a class="c" href="mailto:info.canramhomes@gmail.com"><svg class="icon sm"><use href="#i-mail"/></svg>info.canramhomes@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Canram Homes. All rights reserved.</span>
+      <span>Custom Home Builder</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Project / photo modal -->
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <div class="modal-outer" id="modal-outer">
+    <div class="modal-box">
+      <div class="modal-media">
+        <img id="m-img" alt="">
+        <button class="round m-close" type="button" id="m-close" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <button class="round m-prev" type="button" id="m-prev" aria-label="Previous photo"><svg class="icon"><use href="#i-chev-l"/></svg></button>
+        <button class="round m-next" type="button" id="m-next" aria-label="Next photo"><svg class="icon"><use href="#i-chev-r"/></svg></button>
+        <span class="m-count" id="m-count"></span>
+      </div>
+      <div class="m-caption" id="m-caption"></div>
+      <div class="m-strip" id="m-strip"></div>
+      <div class="modal-body">
+        <span class="badge" id="m-badge"></span>
+        <h3 id="m-title"></h3>
+        <p id="m-summary"></p>
+        <div class="mat-label">Highlights</div>
+        <div class="mats" id="m-mats"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" id="m-close2">Close</button>
+          <button class="btn btn-primary" type="button" id="m-similar">Build Something Similar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ---------- Photo library ----------
+// o: orientation of the "-sm" file (l = 900x600, p = 600x900, q = 675x900)
+const P = {
+  // Kennedy (most recent)
+  k1608: { o: "k", room: "exterior", alt: "Kennedy residence exterior with white stucco, black trim and a three-car garage" },
+  k5994: { o: "p", room: "stairs", alt: "Curved floating staircase with oak treads and black pickets" },
+  k5999: { o: "p", room: "living", alt: "Black geometric inlay feature wall under a coffered ceiling with cove lighting" },
+  k6000: { o: "p", room: "living", alt: "Open foyer with curved staircase and panelled walls" },
+  k6002: { o: "p", room: "stairs", alt: "Two-storey stairwell with oak railing and tall black-framed windows" },
+  k6004: { o: "p", room: "stairs", alt: "View down the curved staircase past a cascading crystal chandelier" },
+  k6007: { o: "p", room: "bath", alt: "Bathroom with navy vanity, backlit mirror and glass shower" },
+  k6012: { o: "p", room: "bath", alt: "Ensuite with blue onyx-look shower walls, backlit mirror and gold sconces" },
+  k6015: { o: "p", room: "stairs", alt: "Upper landing with oak railing and pendant lighting" },
+  k6016: { o: "p", room: "bath", alt: "Walk-in shower in blue onyx-look stone with brushed-gold rain shower" },
+  k6020: { o: "p", room: "living", alt: "Crystal chandelier in a two-storey foyer with panelled walls" },
+  k6025: { o: "l", room: "kitchen", alt: "Kitchen with emerald green island and range hood, gold hardware and waterfall quartz" },
+  k6029: { o: "p", room: "stairs", alt: "Linear pendant light above the curved oak handrail" },
+  // Kennedy construction
+  c3918: { o: "q", room: "build", alt: "Interior wall and floor framing at the Kennedy residence" },
+  c3924: { o: "q", room: "build", alt: "Steel beam, floor joists and stair opening during framing" },
+  c3932: { o: "q", room: "build", alt: "Open-to-above framing for the two-storey foyer" },
+  // Earlier projects
+  "bellamy-house": { o: "l", room: "exterior", alt: "White stucco two-storey home on Bellamy Rd with black-framed windows" },
+  "3356": { o: "l", room: "kitchen", alt: "White kitchen with dark island, glass pendants and marble backsplash" },
+  "3357": { o: "l", room: "kitchen", alt: "Kitchen and breakfast area under a coffered ceiling with a globe chandelier" },
+  "3346": { o: "l", room: "kitchen", alt: "Lower-level suite kitchen with oak lower cabinets and French doors" },
+  "3379": { o: "l", room: "kitchen", alt: "Grey shaker kitchen with stainless appliances" },
+  "3381": { o: "l", room: "kitchen", alt: "Waterfall quartz island with bar stools and under-counter lighting" },
+  "3385": { o: "l", room: "kitchen", alt: "White kitchen with range hood, waterfall island and four bar stools" },
+  "3332": { o: "p", room: "bath", alt: "Bathroom with dark vanity, gold hardware and marble walls" },
+  "3333": { o: "p", room: "bath", alt: "Navy vanity with gold mirror and vanity lights" },
+  "3338": { o: "l", room: "bath", alt: "Ensuite with white double vanity and black marble walls" },
+  "3341": { o: "l", room: "bath", alt: "Double vanity against black and gold marble" },
+  "3348": { o: "p", room: "bath", alt: "Marble shower with black fixtures and frameless glass" },
+  "1580": { o: "q", room: "bath", alt: "Grey tile bathroom with floating wood vanity" },
+  "1581": { o: "q", room: "bath", alt: "Freestanding jetted tub in a black-tiled ensuite" },
+  "1592": { o: "q", room: "bath", alt: "White marble bathroom with glass shower" },
+  "1594": { o: "q", room: "bath", alt: "Ensuite with long double vanity and black glass shower" },
+  "1596": { o: "q", room: "bath", alt: "Bathroom with a blue and gold stone feature wall in the shower" },
+  "3205": { o: "q", room: "stairs", alt: "Open stairwell with skylight and cascading glass pendants" },
+  "3327": { o: "p", room: "stairs", alt: "Oak staircase with glass and black steel railing" },
+  "3330": { o: "p", room: "stairs", alt: "Upper landing with glass railing under a skylight" },
+  "3373": { o: "p", room: "stairs", alt: "Curved staircase with black wrought-iron pickets" },
+  "3320": { o: "l", room: "living", alt: "Living room with black geometric feature wall and coffered ceiling" },
+  "3322": { o: "l", room: "living", alt: "Sunlit room with black feature wall and black-framed windows" },
+  "3323": { o: "l", room: "living", alt: "Open room with coffered ceiling and black-framed windows" },
+  "3325": { o: "p", room: "living", alt: "Detail of black geometric panelled wall" },
+  "3336": { o: "l", room: "living", alt: "Bright bedroom with black-framed windows" },
+  "3345": { o: "l", room: "living", alt: "Upper hallway with glass railing and an arched window" },
+  "3361": { o: "l", room: "living", alt: "View through to the main hall with wainscoting and coffered ceiling" },
+  "3367": { o: "l", room: "living", alt: "Dining room with wainscoting, crystal chandelier and tray ceiling" },
+  "3383": { o: "l", room: "living", alt: "Family room with built-in media wall and linear fireplace" },
+  "wye-exterior": { o: "w", room: "exterior", alt: "Stone two-storey home on Wye Valley Road with arched windows and black garage doors" },
+  n4156: { o: "p", room: "stairs", alt: "Staircase with black metal pickets under a panelled ceiling with accent lighting" },
+  n4157: { o: "l", room: "stairs", alt: "Grey-stained staircase with black pickets beside panelled walls" },
+  n4160: { o: "p", room: "stairs", alt: "Two-storey staircase with grey oak treads, black pickets and coffered ceiling" },
+  n4162: { o: "m", room: "living", alt: "Family room with coffered ceiling, globe chandelier and marble fireplace wall" },
+  "3369": { o: "l", room: "exterior", alt: "Stone two-storey home on Frolick Cres with glass balcony and double garage" }
+};
+const DIMS = { l: [900, 600], p: [600, 900], q: [675, 900], k: [678, 900], w: [900, 800], m: [591, 900] };
+
+const PROJECTS = {
+  kennedy: {
+    title: "The Kennedy Residence", where: "Kennedy", chip: "Most Recent",
+    badge: "Most Recent • Luxury Finishes",
+    summary: "A white stucco home with a three-car garage, a two-storey foyer and our most detailed finishes yet: a curved floating staircase, crystal chandeliers, panelled walls, an emerald green kitchen and blue onyx-look bathrooms with brushed-gold fixtures.",
+    highlights: ["Curved floating staircase", "Crystal chandeliers", "Panelled walls", "Coffered ceilings", "Emerald kitchen island", "Onyx-look showers", "Brushed-gold fixtures", "Three-car garage"],
+    photos: ["k1608", "k6025", "k5994", "k6020", "k6000", "k6004", "k6002", "k5999", "k6012", "k6016", "k6007", "k6015", "k6029"]
+  },
+  bellamy: {
+    title: "The Bellamy Residence", where: "Bellamy Rd.", chip: "Completed",
+    badge: "Modern Family Home",
+    summary: "A two-storey build with a white stucco exterior, black-framed windows and an open main floor under coffered ceilings. A glass-railed staircase rises under a skylight, and a separate lower-level suite has its own kitchen.",
+    highlights: ["Coffered ceilings", "Geometric feature wall", "Glass & steel stair railing", "Contrast kitchen island", "Black marble ensuite", "Lower-level suite"],
+    photos: ["bellamy-house"]
+  },
+  wye: {
+    title: "The Wye Valley Residence", where: "Wye Valley", chip: "Completed",
+    badge: "Kitchen-Centred Living",
+    summary: "This home centres on a white kitchen with a waterfall quartz island and seating for four, opening onto a family room with a built-in media wall and a tray ceiling.",
+    highlights: ["Waterfall quartz island", "Under-counter lighting", "Built-in media wall", "Linear fireplace", "Marble-look bathrooms"],
+    photos: ["wye-exterior"]
+  },
+  frolick: {
+    title: "The Frolick Residence", where: "Frolick Cres.", chip: "Completed",
+    badge: "Stone & Glass",
+    summary: "A stone-clad two-storey home with an arched feature window, a glass-railed front balcony and modern black garage doors.",
+    highlights: ["Natural stone facade", "Arched feature window", "Glass-railed balcony", "Double garage"],
+    photos: ["3369"]
+  }
+};
+
+const GALLERY = ["k6025","k5994","3356","k6012","3327","1596","k6020","3320","3381","k6016","3332","k6004","3383","3341","k5999","3373","n4160","3367","k6007","3348","3385","k6002","n4162","1581","3322","k6000","3338","3345","1592","3357","k6015","3330","3336","1594","n4157","3379","3325","k6029","3361","3346","1580","3333","n4156","3323","3205"];
+
+const STAGES = [
+  { title: "Consultation", sub: "Getting to know your project",
+    headline: "We start on your lot, talking through how you live.",
+    text: "We meet you on site to walk the property and talk through how you live, your budget and your timeline, so the design starts from what matters to you.",
+    deliv: ["Site walk with our team", "Budget and timeline discussion", "A clear plan for next steps"] },
+  { title: "Design & Permits", sub: "Drawings and approvals",
+    headline: "Drawings finalized with you, approvals handled for you.",
+    text: "We finalize the drawings with you, from floor plans to the details of the staircase and millwork, and take care of approvals and permits with the city.",
+    deliv: ["Finalized house drawings", "Permit applications", "City approvals managed"] },
+  { title: "Construction", sub: "Foundation to roof",
+    headline: "Our own crew builds your home from the ground up.",
+    text: "From the foundation to framing, steel and roofing, our team builds your home and keeps you updated with regular site walkthroughs. See the Kennedy residence under construction above.",
+    deliv: ["Foundation and framing", "Regular progress updates", "Site walkthroughs with you"] },
+  { title: "Finishes & Handover", sub: "Every detail, then the keys",
+    headline: "You choose the finishes. We complete every detail.",
+    text: "You choose the tile, millwork, lighting and fixtures. We install and finish every detail, walk the home with you, then hand you the keys.",
+    deliv: ["Finish selections with you", "Final walkthrough", "Keys to your new home"] }
+];
+
+// ---------- Helpers ----------
+const src = (id, sm) => `images/${id}${sm ? "-sm" : ""}.jpg`;
+const icon = (name, cls = "icon sm") => `<svg class="${cls}" aria-hidden="true"><use href="#${name}"/></svg>`;
+function img(id, { lazy = true, cls = "" } = {}) {
+  const [w, h] = DIMS[P[id].o];
+  return `<img src="${src(id, true)}" width="${w}" height="${h}" alt="${P[id].alt}" ${lazy ? 'loading="lazy"' : ""} decoding="async" ${cls ? `class="${cls}"` : ""}>`;
+}
+
+// ---------- Modal ----------
+const modal = document.getElementById("modal");
+const mImg = document.getElementById("m-img");
+const mStrip = document.getElementById("m-strip");
+let mList = [], mIdx = 0, mProject = null, opener = null;
+
+function showPhoto(i) {
+  mIdx = (i + mList.length) % mList.length;
+  const id = mList[mIdx];
+  mImg.src = src(id);
+  mImg.alt = P[id].alt;
+  document.getElementById("m-count").textContent = `${mIdx + 1} / ${mList.length}`;
+  document.getElementById("m-caption").textContent = P[id].alt;
+  const multi = mList.length > 1;
+  ["m-prev", "m-next", "m-count"].forEach(x => document.getElementById(x).hidden = !multi);
+  mStrip.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === mIdx));
+  const active = mStrip.children[mIdx];
+  if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function openProject(key, start = 0, btn = null) {
+  const p = PROJECTS[key];
+  mProject = key; mList = p.photos; opener = btn || document.activeElement;
+  modal.classList.remove("photo-only");
+  document.getElementById("m-badge").textContent = p.badge;
+  document.getElementById("m-title").textContent = p.title;
+  document.getElementById("m-summary").textContent = p.summary;
+  document.getElementById("m-mats").innerHTML = p.highlights.map(h => `<span>${h}</span>`).join("");
+  mStrip.innerHTML = mList.map((id, k) => `<button type="button" aria-label="Photo ${k + 1}">${img(id)}</button>`).join("");
+  mStrip.hidden = mList.length < 2;
+  mStrip.querySelectorAll("button").forEach((b, k) => b.onclick = () => showPhoto(k));
+  modal.showModal();
+  showPhoto(start);
+}
+function openPhotos(list, start, btn) {
+  mProject = null; mList = list; opener = btn;
+  modal.classList.add("photo-only");
+  document.getElementById("m-title").textContent = "Photo";
+  mStrip.innerHTML = "";
+  modal.showModal();
+  showPhoto(start);
+}
+document.getElementById("m-prev").onclick = () => showPhoto(mIdx - 1);
+document.getElementById("m-next").onclick = () => showPhoto(mIdx + 1);
+document.getElementById("m-close").onclick = () => modal.close();
+document.getElementById("m-close2").onclick = () => modal.close();
+document.getElementById("modal-outer").addEventListener("click", e => { if (e.target.id === "modal-outer") modal.close(); });
+modal.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showPhoto(mIdx - 1);
+  if (e.key === "ArrowRight") showPhoto(mIdx + 1);
+});
+modal.addEventListener("close", () => { if (opener && opener.focus) opener.focus(); });
+document.getElementById("m-similar").onclick = () => {
+  const notes = document.getElementById("f-notes");
+  if (mProject && !notes.value) notes.value = `I'm inspired by ${PROJECTS[mProject].title}.`;
+  modal.close();
+  document.getElementById("inquire").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+};
+
+// ---------- Featured Kennedy mosaic ----------
+const mosaicIds = ["k6025", "k5994", "k6012"];
+const mosaic = document.getElementById("kennedy-mosaic");
+mosaic.innerHTML = mosaicIds.map((id, k) => `<button type="button" aria-label="View photo: ${P[id].alt}">${img(id, { lazy: false })}${k === 2 ? `<span class="count">${PROJECTS.kennedy.photos.length} photos</span>` : ""}</button>`).join("");
+mosaic.querySelectorAll("button").forEach((b, k) => b.onclick = () => openProject("kennedy", PROJECTS.kennedy.photos.indexOf(mosaicIds[k]), b));
+mosaic.querySelector("button img").src = src("k6025");
+document.querySelector("[data-open-project=kennedy]").onclick = e => openProject("kennedy", 0, e.currentTarget);
+
+// ---------- Project cards ----------
+const cardKeys = ["kennedy", "bellamy", "wye", "frolick"].filter(k => k !== "kennedy");
+document.getElementById("cards").innerHTML = cardKeys.map(k => {
+  const p = PROJECTS[k];
+  return `<button class="card" type="button" data-key="${k}" aria-label="View details: ${p.title}">
+    <div class="card-media">${img(p.photos[0])}<span class="chip">${p.chip}</span><span class="go">${icon("i-arrow-ur")}</span></div>
+    <div class="card-body">
+      <div class="where">${icon("i-pin")}${p.where}</div>
+      <h3>${p.title}</h3>
+      <div class="card-foot">
+        <span style="display:flex;gap:4px;align-items:center">${icon("i-home")}Custom build</span>
+        <span style="display:flex;gap:4px;align-items:center">View details ${icon("i-arrow-r")}</span>
+      </div>
+    </div>
+  </button>`;
+}).join("");
+document.querySelectorAll(".card").forEach(c => c.onclick = () => openProject(c.dataset.key, 0, c));
+
+// ---------- Construction thumbs ----------
+function thumbs(el, ids, list) {
+  el.innerHTML = ids.map(id => `<button type="button" aria-label="View photo: ${P[id].alt}">${img(id)}</button>`).join("");
+  el.querySelectorAll("button").forEach((b, k) => b.onclick = () => openPhotos(list, list.indexOf(ids[k]), b));
+}
+const buildList = ["c3918", "c3924", "c3932", "k1608", "k6004"];
+thumbs(document.getElementById("framing-thumbs"), ["c3918", "c3924", "c3932"], buildList);
+thumbs(document.getElementById("finished-thumbs"), ["k1608", "k6004"], buildList);
+
+const video = document.getElementById("build-video");
+const vToggle = document.getElementById("video-toggle");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); video.pause(); vToggle.textContent = "Play"; }
+vToggle.onclick = () => { if (video.paused) { video.play(); vToggle.textContent = "Pause"; } else { video.pause(); vToggle.textContent = "Play"; } };
+
+// ---------- Interiors gallery ----------
+const gallery = document.getElementById("gallery");
+let current = GALLERY;
+function renderGallery(f) {
+  current = f === "all" ? GALLERY : GALLERY.filter(id => P[id].room === f);
+  gallery.innerHTML = current.map(id => `<button type="button" aria-label="View photo: ${P[id].alt}">${img(id)}</button>`).join("");
+  gallery.querySelectorAll("button").forEach((b, k) => b.onclick = () => openPhotos(current, k, b));
+}
+document.querySelectorAll(".filter").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".filter").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderGallery(b.dataset.filter);
+});
+renderGallery("all");
+
+// ---------- Process stages ----------
+const stagesEl = document.getElementById("stages");
+const panel = document.getElementById("stage-panel");
+stagesEl.innerHTML = STAGES.map((s, i) => `<button class="stage-btn" type="button" role="tab" id="tab-${i}" aria-controls="stage-panel" aria-selected="${i === 0}">
+  <span class="left"><span class="num">0${i + 1}</span><span><span class="t" style="display:block">${s.title}</span><span class="s">${s.sub}</span></span></span>${icon("i-chev-r", "icon")}
+</button>`).join("");
+function showStage(i) {
+  const s = STAGES[i];
+  stagesEl.querySelectorAll(".stage-btn").forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
+  panel.setAttribute("aria-labelledby", `tab-${i}`);
+  panel.innerHTML = `<span class="badge">Stage 0${i + 1}</span>
+    <h3>${s.headline}</h3>
+    <p>${s.text}</p>
+    <div class="deliv-label">What you can expect</div>
+    <div class="deliv">${s.deliv.map(d => `<div>${icon("i-check")}<span>${d}</span></div>`).join("")}</div>`;
+}
+stagesEl.querySelectorAll(".stage-btn").forEach((b, i) => {
+  b.onclick = () => showStage(i);
+  b.onkeydown = e => {
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    const n = (i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + STAGES.length) % STAGES.length;
+    showStage(n); stagesEl.children[n].focus();
+  };
+});
+showStage(0);
+
+// ---------- Inquiry form (opens the visitor's email app) ----------
+const CONTACT_EMAIL = "info.canramhomes@gmail.com";
+let ownsLand = "Yes, I own a lot";
+document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ownsLand = b.textContent;
+});
+document.getElementById("inquiry").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  const body = [
+    `Name: ${f.name.value}`,
+    `Email: ${f.email.value}`,
+    `Phone: ${f.phone.value || "-"}`,
+    `Lot address or area: ${f.lot.value}`,
+    `Own land: ${ownsLand}`,
+    `Start: ${f.timeline.value}`,
+    "",
+    f.notes.value
+  ].join("\n");
+  const name = f.name.value;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("New home inquiry from " + name)}&body=${encodeURIComponent(body)}`;
+  document.getElementById("form-card").innerHTML = `<div class="done">
+    <div class="tick">${icon("i-check-c", "icon")}</div>
+    <h3>Your message is ready to send</h3>
+    <p>Thank you, ${name.replace(/[<>&"]/g, "")}. Your email app should now be open with your details filled in. Press send and we’ll be in touch to set up a consultation.</p>
+    <p>If nothing opened, email us directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+  </div>`;
+});
+
+// ---------- Mobile menu ----------
+const menuBtn = document.querySelector(".menu-btn");
+const mm = document.getElementById("mobile-menu");
+menuBtn.onclick = () => {
+  const open = mm.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuBtn.innerHTML = icon(open ? "i-x" : "i-menu", "icon");
+};
+mm.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { if (mm.classList.contains("open")) menuBtn.click(); }));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
